@@ -4,7 +4,7 @@ A modern retirement experience platform for Nigeria — planning, verification, 
 
 This project includes:
 
-- **Public marketing site** (`index.html`)
+- **Public marketing site** (`public/index.html`)
 - **Auth** (register / sign-in)
 - **Member workspace** (dashboard, planning, verification, support, profile)
 - **Payments demo** (provider selection + payment intents — no real card processing)
@@ -129,8 +129,7 @@ Payment providers accepted: `paystack`, `flutterwave`, `remita`, `interswitch`.
 
 ```text
 pension360/
-├── index.html, auth.html, dashboard.html, …
-├── styles.css, script.js
+├── public/           # HTML pages, styles.css, script.js
 ├── src/
 │   ├── server.ts      # Express app (serves API + static files)
 │   ├── auth.ts        # JWT helpers
@@ -171,11 +170,15 @@ PORT=4000 JWT_SECRET=your-long-secret node dist/src/server.js
 
 ### Deploying to Vercel
 
-The static pages are served directly by Vercel. The API and `/health` endpoint are
-handled by `api/index.ts`; configure `DATABASE_URL` and a strong `JWT_SECRET` in
-the Vercel project environment variables for persistent accounts and sessions.
-Uploaded verification files use temporary function storage unless `UPLOAD_DIR`
-is configured to a persistent storage service.
+Use the repository root as the Vercel Root Directory and keep the default
+Express build and output settings. Vercel serves the site from `public/` and
+runs `src/server.ts` for API requests and `/health`.
+
+Set a strong `JWT_SECRET` in the Vercel environment variables. For persistent
+accounts, set `DATABASE_URL` to a hosted PostgreSQL instance and run
+`npm run db:init` against it before testing registration. Without PostgreSQL,
+demo data lives in memory and can disappear between function invocations.
+On Vercel, verification uploads use temporary function storage.
 
 ---
 

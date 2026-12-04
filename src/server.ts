@@ -30,9 +30,9 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT) || 4000;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "*";
-const UPLOAD_DIR = path.resolve(
-  process.env.UPLOAD_DIR || (process.env.VERCEL ? "/tmp/pension360-uploads" : "uploads")
-);
+const UPLOAD_DIR = process.env.VERCEL
+  ? "/tmp/pension360-uploads"
+  : path.resolve(process.env.UPLOAD_DIR || "uploads");
 const JWT_SECRET = process.env.JWT_SECRET || "pension360-dev-secret-change-me";
 
 if (!fs.existsSync(UPLOAD_DIR)) {
@@ -65,9 +65,20 @@ app.use(
   })
 );
 
-// Serve frontend from project root
-const PUBLIC_DIR = path.resolve(process.cwd());
+// Vercel serves public/ directly. Express also serves it for local runs.
+const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 app.use(express.static(PUBLIC_DIR, { index: "index.html", extensions: ["html"] }));
+
+let databaseInitialization: ReturnType<typeof initDb> | undefined;
+
+function initializeDatabase() {
+  databaseInitialization ??= initDb(process.env.DATABASE_URL);
+  return databaseInitialization;
+}
+
+app.use(["/api", "/health"], (_req, _res, next) => {
+  initializeDatabase().then(() => next(), next);
+});
 
 app.get("/health", (_req, res) => {
   res.json({
@@ -375,16 +386,11 @@ app.get("*", (req, res, next) => {
     res.status(404).json({ error: "Not found." });
     return;
   }
-  const file = path.join(PUBLIC_DIR, req.path.endsWith(".html") ? req.path : `${req.path}.html`);
-  if (fs.existsSync(file) && fs.statSync(file).isFile()) {
-    res.sendFile(file);
-    return;
-  }
   next();
 });
 
 async function main() {
-  const mode = await initDb(process.env.DATABASE_URL);
+  const mode = await initializeDatabase();
   if (
     JWT_SECRET === "replace-with-a-long-random-secret" ||
     JWT_SECRET === "pension360-dev-secret-change-me"
@@ -397,6 +403,8 @@ async function main() {
     console.log(`Health:  http://127.0.0.1:${PORT}/health`);
   });
 }
+
+export default app;
 
 if (require.main === module) {
   main().catch((err) => {

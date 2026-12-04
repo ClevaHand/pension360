@@ -1,7 +1,5 @@
-// Same-origin by default when Express serves the site on port 4000.
-// For a separate static server, set: window.PENSION360_API = "http://127.0.0.1:4000" before this script.
-const API_BASE = (typeof window !== "undefined" && window.PENSION360_API) ||
-  (typeof window !== "undefined" && window.location && String(window.location.port) === "4000" ? "" : "http://127.0.0.1:4000");
+// Use the current site for API requests unless a separate API origin is configured.
+const API_BASE = window.PENSION360_API || "";
 
 function setMessage(element, text, type) {
   if (!element) return;
