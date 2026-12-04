@@ -3664,3 +3664,197 @@ img {
       transition-duration: 0.01ms !important;
     }
   }
+
+/* Retirement planning */
+.modern-hero-visual.retirement-hero {
+  width: min(700px, 100%);
+  margin-top: clamp(28px, 5vw, 54px);
+  padding-bottom: 0;
+}
+
+.retirement-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+}
+
+.retirement-planner {
+  color: #fff;
+}
+
+.planner-panel {
+  margin-bottom: 18px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  background: #131313;
+}
+
+.retirement-planner [hidden] {
+  display: none;
+}
+
+.planner-panel h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.planner-panel p {
+  color: #c5c5c5;
+  line-height: 1.5;
+}
+
+.planner-panel .planner-status {
+  min-height: 1.5em;
+  color: #ffb294;
+}
+
+.planner-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.planner-inputs-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.planner-inputs label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.planner-inputs input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #727272;
+  border-radius: 4px;
+  color: #fff;
+  background: #1c1c1c;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.retirement-planner :focus-visible {
+  outline: 2px solid #ffb294;
+  outline-offset: 3px;
+}
+
+.planner-inputs > .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.planner-inputs:disabled {
+  opacity: 0.68;
+}
+
+.planner-inputs button:disabled {
+  cursor: wait;
+}
+
+.planner-results {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 24px;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner-results th,
+.planner-results td {
+  padding: 11px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  overflow-wrap: anywhere;
+}
+
+.planner-results thead th {
+  background: #252525;
+}
+
+.planner-results td:last-child {
+  color: #ffb294;
+}
+
+.planner-note {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.planner-results .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .planner-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .planner-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner-results {
+    font-size: 0.83rem;
+  }
+
+  .planner-results th,
+  .planner-results td {
+    padding: 8px 4px;
+  }
+}
+
+@media (min-width: 960px) {
+  .modern-hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 40px;
+    padding-top: 155px;
+    padding-bottom: 58px;
+    text-align: left;
+  }
+
+  .modern-hero .retirement-hero-copy h1 {
+    font-size: clamp(3.4rem, 5.9vw, 5.6rem);
+  }
+
+  .retirement-hero-copy .modern-hero-copy {
+    margin-left: 0;
+  }
+
+  .retirement-hero-copy .modern-actions {
+    justify-content: flex-start;
+  }
+
+  .modern-hero-visual.retirement-hero {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .modern-hero-content .modern-proof-row {
+    grid-column: 1 / -1;
+  }
+}

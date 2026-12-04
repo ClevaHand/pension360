@@ -1,5 +1,6 @@
 import { Pool, QueryResult, QueryResultRow } from "pg";
 import { randomUUID } from "crypto";
+import type { RetirementPlan } from "./planning";
 
 export type Role = "member" | "support_agent" | "admin";
 
@@ -53,6 +54,7 @@ export interface PaymentIntent {
 class MemoryStore {
   users = new Map<string, User>();
   usersByEmail = new Map<string, string>();
+  retirementPlans = new Map<string, RetirementPlan>();
   documents = new Map<string, VerificationDocument>();
   cases = new Map<string, SupportCase>();
   payments = new Map<string, PaymentIntent>();
@@ -198,6 +200,29 @@ export async function updateUser(
   Object.assign(user, patch, { updated_at: new Date().toISOString() });
   memory.users.set(id, user);
   return user;
+}
+
+export async function findRetirementPlan(userId: string): Promise<RetirementPlan | null> {
+  if (usePostgres) {
+    const res = await query<{ inputs: RetirementPlan }>(
+      "SELECT inputs FROM retirement_plans WHERE user_id = $1",
+      [userId]
+    );
+    return res.rows[0]?.inputs ?? null;
+  }
+  return memory.retirementPlans.get(userId) ?? null;
+}
+
+export async function saveRetirementPlan(userId: string, plan: RetirementPlan): Promise<void> {
+  if (usePostgres) {
+    await query(
+      `INSERT INTO retirement_plans (user_id, inputs) VALUES ($1, $2)
+       ON CONFLICT (user_id) DO UPDATE SET inputs = EXCLUDED.inputs`,
+      [userId, JSON.stringify(plan)]
+    );
+    return;
+  }
+  memory.retirementPlans.set(userId, plan);
 }
 
 export async function createDocument(

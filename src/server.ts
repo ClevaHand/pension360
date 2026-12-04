@@ -16,6 +16,8 @@ import {
   createUser,
   findUserById,
   updateUser,
+  findRetirementPlan,
+  saveRetirementPlan,
   createDocument,
   listDocumentsByUser,
   createSupportCase,
@@ -25,6 +27,8 @@ import {
   publicUser
 } from "./db";
 import { signToken, requireAuth, optionalAuth, AuthedRequest } from "./auth";
+
+import { comparisonSchema, projectRetirement, retirementPlanSchema } from "./planning";
 
 dotenv.config();
 
@@ -287,6 +291,67 @@ app.get("/api/planning/forecast", requireAuth, async (req: AuthedRequest, res) =
     disclaimer: "Estimates only. Not a guarantee of future returns or pension benefits.",
     memberName: user?.full_name ?? null
   });
+});
+
+app.get("/api/planning/plan", requireAuth, async (req: AuthedRequest, res, next) => {
+  try {
+    const plan = await findRetirementPlan(req.userId!);
+    res.json({
+      plan,
+      forecast: plan ? projectRetirement(plan) : null,
+      storage: isPostgres() ? "postgres" : "memory"
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.put("/api/planning/plan", requireAuth, async (req: AuthedRequest, res, next) => {
+  const input = retirementPlanSchema.safeParse(req.body);
+  if (!input.success) {
+    res.status(400).json({ error: input.error.issues[0].message });
+    return;
+  }
+
+  try {
+    await saveRetirementPlan(req.userId!, input.data);
+    res.json({
+      plan: input.data,
+      forecast: projectRetirement(input.data),
+      storage: isPostgres() ? "postgres" : "memory"
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post("/api/planning/compare", requireAuth, async (req: AuthedRequest, res, next) => {
+  const alternative = comparisonSchema.safeParse(req.body);
+  if (!alternative.success) {
+    res.status(400).json({ error: alternative.error.issues[0].message });
+    return;
+  }
+
+  try {
+    const saved = await findRetirementPlan(req.userId!);
+    if (!saved) {
+      res.status(409).json({ error: "Save your plan before comparing an alternative." });
+      return;
+    }
+
+    const comparison = retirementPlanSchema.safeParse({ ...saved, ...alternative.data });
+    if (!comparison.success) {
+      res.status(400).json({ error: comparison.error.issues[0].message });
+      return;
+    }
+
+    res.json({
+      saved: { plan: saved, forecast: projectRetirement(saved) },
+      alternative: { plan: comparison.data, forecast: projectRetirement(comparison.data) }
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 const caseSchema = z.object({

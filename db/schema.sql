@@ -14,6 +14,11 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS retirement_plans (
+  user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  inputs JSONB NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS verification_documents (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,

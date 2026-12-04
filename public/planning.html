@@ -1,5 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Retirement planning | Pension360</title><link rel="stylesheet" href="styles.css?v=modern-app-1" /></head>
-  <body class="app-body modern-app"><div class="app-shell"><aside class="app-sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">P</span><span>PENSION360</span></a><p class="sidebar-label">Workspace</p><nav class="sidebar-nav"><a href="dashboard.html"><span class="side-icon">O</span>Overview</a><a class="active" href="planning.html"><span class="side-icon">P</span>Retirement planning</a><a href="verification.html"><span class="side-icon">V</span>Verification</a><a href="support.html"><span class="side-icon">S</span>Support centre</a><a href="profile.html"><span class="side-icon">U</span>Profile & security</a></nav><p class="sidebar-label">Account</p><button class="sidebar-action" type="button" data-logout><span class="side-icon">↗</span>Sign out</button></aside><div class="app-main"><header class="app-header"><button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button><strong>Retirement planning</strong><div class="user-chip"><span class="avatar">U</span><span>Member account</span></div></header><main class="app-content"><div class="welcome-row"><div><p class="eyebrow accent">Build</p><h1>Plan with confidence</h1><p>Adjust your goals and understand how your future balance may grow.</p></div></div><div class="dashboard-grid"><article class="dashboard-card wide"><p class="eyebrow">Retirement forecast</p><div class="metric">₦24.8M</div><p>Based on your current contribution pattern and a target retirement age of 60.</p><div class="progress-bar"><span></span></div></article><article class="dashboard-card"><h3>Monthly contribution</h3><div class="metric">₦85,000</div><p>Review this with your employer or PFA when your circumstances change.</p></article><article class="dashboard-card"><h3>Target retirement</h3><div class="metric">Age 60</div><p>Keep your target up to date for a more useful projection.</p></article><article class="dashboard-card wide"><h2>Planning checklist</h2><div class="quick-links"><a href="profile.html">Confirm personal details →</a><a href="verification.html">Complete verification →</a><a href="support.html">Ask a pension question →</a></div></article></div></main></div></div><script src="script.js"></script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retirement planning | Pension360</title>
+    <link rel="stylesheet" href="styles.css?v=retirement-1" />
+  </head>
+  <body class="app-body modern-app">
+    <div class="app-shell">
+      <aside class="app-sidebar">
+        <a class="brand" href="dashboard.html"><span class="brand-mark">P</span><span>PENSION360</span></a>
+        <p class="sidebar-label">Workspace</p>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+          <a href="dashboard.html"><span class="side-icon">O</span>Overview</a>
+          <a class="active" href="planning.html" aria-current="page"><span class="side-icon">R</span>Retirement planning</a>
+          <a href="verification.html"><span class="side-icon">V</span>Verification</a>
+          <a href="support.html"><span class="side-icon">S</span>Support centre</a>
+          <a href="profile.html"><span class="side-icon">U</span>Profile &amp; security</a>
+        </nav>
+        <p class="sidebar-label">Account</p>
+        <button class="sidebar-action" type="button" data-logout><span class="side-icon">↗</span>Sign out</button>
+      </aside>
+
+      <div class="app-main">
+        <header class="app-header">
+          <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation">☰</button>
+          <strong>Retirement planning</strong>
+        </header>
+
+        <main class="app-content retirement-planner" data-retirement-planner>
+          <div class="welcome-row">
+            <div>
+              <h1>Plan your retirement</h1>
+              <p>Save your plan, then see how a different contribution or retirement age could change it.</p>
+            </div>
+          </div>
+
+          <section class="planner-panel" aria-labelledby="plan-heading">
+            <h2 id="plan-heading">Your plan</h2>
+            <p class="planner-status" data-plan-status role="status">Loading your retirement plan…</p>
+            <a class="button button-primary" data-planner-sign-in href="auth.html?next=planning" hidden>Sign in to save a plan</a>
+
+            <form data-plan-form>
+              <fieldset class="planner-inputs" disabled aria-labelledby="plan-heading">
+                <label>Current pension balance (₦)
+                  <input name="currentBalanceNaira" type="number" min="0" max="1000000000" inputmode="numeric" required />
+                </label>
+                <label>Monthly contribution (₦)
+                  <input name="monthlyContributionNaira" type="number" min="0" max="1000000000" inputmode="numeric" required />
+                </label>
+                <label>Current age
+                  <input name="currentAge" type="number" min="18" max="99" inputmode="numeric" required />
+                </label>
+                <label>Target retirement age
+                  <input name="retirementAge" type="number" min="19" max="100" inputmode="numeric" required />
+                </label>
+                <label>Assumed annual return (%)
+                  <input name="annualReturnPercent" type="number" min="-50" max="50" step="any" inputmode="decimal" required />
+                </label>
+                <label>Assumed annual inflation (%)
+                  <input name="inflationPercent" type="number" min="0" max="50" step="any" inputmode="decimal" required />
+                </label>
+                <button class="button button-primary" type="submit">Save plan</button>
+              </fieldset>
+            </form>
+          </section>
+
+          <section class="planner-panel" aria-labelledby="comparison-heading" data-comparison-panel hidden>
+            <h2 id="comparison-heading">Compare an alternative</h2>
+            <p>Both estimates use your saved balance, current age, return and inflation assumptions.</p>
+            <form data-comparison-form>
+              <fieldset class="planner-inputs planner-inputs-pair" aria-labelledby="comparison-heading">
+                <label>Alternative monthly contribution (₦)
+                  <input name="monthlyContributionNaira" type="number" min="0" max="1000000000" inputmode="numeric" required />
+                </label>
+                <label>Alternative retirement age
+                  <input name="retirementAge" type="number" min="19" max="100" inputmode="numeric" required />
+                </label>
+                <button class="button button-primary" type="submit">Compare plans</button>
+              </fieldset>
+            </form>
+
+            <table class="planner-results">
+              <caption class="visually-hidden">Saved and alternative retirement estimates</caption>
+              <thead><tr><th scope="col">At retirement</th><th scope="col">Saved plan</th><th scope="col">Alternative</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Monthly contribution</th><td data-saved="contribution">—</td><td data-alternative="contribution">—</td></tr>
+                <tr><th scope="row">Retirement age</th><td data-saved="age">—</td><td data-alternative="age">—</td></tr>
+                <tr><th scope="row">Projected balance</th><td data-saved="balance">—</td><td data-alternative="balance">—</td></tr>
+                <tr><th scope="row">In today’s naira</th><td data-saved="purchasingPower">—</td><td data-alternative="purchasingPower">—</td></tr>
+              </tbody>
+            </table>
+            <p class="planner-status" data-comparison-status role="status"></p>
+            <p class="planner-note">Estimates assume steady contributions at the end of each month and constant return and inflation rates. Actual results will vary.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="script.js?v=planner-1"></script>
+    <script src="planner.js"></script>
+  </body>
 </html>

@@ -115,7 +115,9 @@ Authorization: Bearer <jwt>
 | `PATCH` | `/api/profile` | Update profile fields |
 | `POST` | `/api/verification/documents` | Multipart: `document` + `documentType` |
 | `GET` | `/api/verification/documents` | List uploads |
-| `GET` | `/api/planning/forecast` | Demo retirement estimate |
+| `GET` | `/api/planning/forecast` | Legacy demo retirement estimate |
+| `GET` / `PUT` | `/api/planning/plan` | Read or replace the member’s saved plan |
+| `POST` | `/api/planning/compare` | Compare an alternative contribution and retirement age with the saved plan |
 | `POST` | `/api/support/cases` | Create support case |
 | `GET` | `/api/support/cases` | List cases |
 | `POST` | `/api/payments/intents` | `{ provider, amountNaira }` — **no card data** |
@@ -179,6 +181,15 @@ accounts, set `DATABASE_URL` to a hosted PostgreSQL instance and run
 `npm run db:init` against it before testing registration. Without PostgreSQL,
 demo data lives in memory and can disappear between function invocations.
 On Vercel, verification uploads use temporary function storage.
+
+### Retirement planner
+
+Sign in, enter your balance, ages, monthly contribution and forecast assumptions,
+then save the plan. Compare a different monthly contribution or retirement age.
+The comparison leaves the saved plan intact, and the dashboard shows the saved
+estimate. Run `npm run db:init` against an existing PostgreSQL database to add the
+`retirement_plans` table before deploying this feature. Without PostgreSQL, saved
+plans use the same temporary in-memory storage as demo accounts.
 
 ---
 

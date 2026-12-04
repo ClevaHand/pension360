@@ -18,7 +18,9 @@ async function apiRequest(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(body.error || "The request could not be completed.");
+    throw Object.assign(new Error(body.error || "The request could not be completed."), {
+      status: response.status
+    });
   }
   return body;
 }
@@ -54,7 +56,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const authForm = document.querySelector("[data-auth-form]");
   if (authForm) {
-    const mode = new URLSearchParams(window.location.search).get("mode");
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+    const destination = params.get("next") === "planning" ? "planning.html" : "dashboard.html";
     const nameField = authForm.querySelector("[name=name]");
     const emailField = authForm.querySelector("[name=email]");
     const passwordField = authForm.querySelector("[name=password]");
@@ -118,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         localStorage.setItem("pension360-token", result.token);
         localStorage.setItem("pension360-user", JSON.stringify(result.user));
-        window.location.href = "dashboard.html";
+        window.location.href = destination;
       } catch (error) {
         setMessage(message, error.message, "form-message error");
       } finally {
