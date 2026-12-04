@@ -30,14 +30,16 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT) || 4000;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "*";
-const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || "uploads");
+const UPLOAD_DIR = path.resolve(
+  process.env.UPLOAD_DIR || (process.env.VERCEL ? "/tmp/pension360-uploads" : "uploads")
+);
 const JWT_SECRET = process.env.JWT_SECRET || "pension360-dev-secret-change-me";
 
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
 
-const app = express();
+export const app = express();
 
 app.use(
   helmet({
@@ -396,16 +398,18 @@ async function main() {
   });
 }
 
-main().catch((err) => {
-  console.error("Failed to start:", err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error("Failed to start:", err);
+    process.exit(1);
+  });
 
-process.on("SIGINT", async () => {
-  await closeDb();
-  process.exit(0);
-});
-process.on("SIGTERM", async () => {
-  await closeDb();
-  process.exit(0);
-});
+  process.on("SIGINT", async () => {
+    await closeDb();
+    process.exit(0);
+  });
+  process.on("SIGTERM", async () => {
+    await closeDb();
+    process.exit(0);
+  });
+}

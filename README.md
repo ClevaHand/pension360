@@ -169,6 +169,14 @@ npm run build
 PORT=4000 JWT_SECRET=your-long-secret node dist/src/server.js
 ```
 
+### Deploying to Vercel
+
+The static pages are served directly by Vercel. The API and `/health` endpoint are
+handled by `api/index.ts`; configure `DATABASE_URL` and a strong `JWT_SECRET` in
+the Vercel project environment variables for persistent accounts and sessions.
+Uploaded verification files use temporary function storage unless `UPLOAD_DIR`
+is configured to a persistent storage service.
+
 ---
 
 ## Security boundaries (prototype)
