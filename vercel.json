@@ -1,8 +1,15 @@
 {
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/health",
-      "destination": "/api/health"
+      "destination": "/api/app"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/app"
     }
   ]
 }

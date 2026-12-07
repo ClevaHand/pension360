@@ -172,9 +172,10 @@ PORT=4000 JWT_SECRET=your-long-secret node dist/src/server.js
 
 ### Deploying to Vercel
 
-Use the repository root as the Vercel Root Directory. Vercel serves the site
-from `public/` and routes `/api/*` requests through the function in `api/`;
-`/health` is rewritten to that function as well.
+Use the repository root as the Vercel Root Directory. The repository's Vercel
+configuration serves the site from `public/` and routes `/api/*` and `/health`
+through the Express function in `api/app.ts`. If production domains are assigned
+manually, promote the staged deployment after checking the homepage and `/health`.
 
 Set a strong `JWT_SECRET` in the Vercel environment variables. For persistent
 accounts, set `DATABASE_URL` to a hosted PostgreSQL instance and run
