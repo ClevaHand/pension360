@@ -3865,3 +3865,22 @@ img {
     grid-column: 1 / -1;
   }
 }
+
+.section-photo {
+  margin: 0 0 28px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.section-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 28vw, 340px);
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.planner-photo img {
+  height: clamp(160px, 20vw, 260px);
+  object-position: center 55%;
+}
